@@ -6,13 +6,19 @@ gsap.registerPlugin(useGSAP);
 
 // Original, bounded implementations inspired by React Bits' Magnet / ClickSpark.
 export function Magnetic({ as: Tag = 'a', className = '', children, ...props }) {
+  const origin = useRef(null);
   function reset(event) {
+    origin.current = null;
     event.currentTarget.style.setProperty('--magnet-x', '0px');
     event.currentTarget.style.setProperty('--magnet-y', '0px');
   }
   return <Tag {...props} className={`magnetic ${className}`} onPointerMove={event => {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const box = event.currentTarget.getBoundingClientRect();
+    if (event.pointerType !== 'mouse') return;
+    if (!origin.current) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      origin.current = event.currentTarget.getBoundingClientRect();
+    }
+    const box = origin.current;
     const clamp = n => Math.max(-9, Math.min(9, n));
     event.currentTarget.style.setProperty('--magnet-x', `${clamp((event.clientX - box.left - box.width / 2) * .15)}px`);
     event.currentTarget.style.setProperty('--magnet-y', `${clamp((event.clientY - box.top - box.height / 2) * .15)}px`);
@@ -26,12 +32,30 @@ export function ReferenceCursor() {
     media.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const node = root.current;
       const label = node.querySelector('.cursor-tag');
-      const moveX = gsap.quickTo(node, 'x', { duration: .18, ease: 'power3.out' });
-      const moveY = gsap.quickTo(node, 'y', { duration: .18, ease: 'power3.out' });
+      const moveX = gsap.quickTo(node, 'x', { duration: .1, ease: 'power3.out' });
+      const moveY = gsap.quickTo(node, 'y', { duration: .1, ease: 'power3.out' });
       let visible = false;
-      const hide = () => { node.style.opacity = '0'; visible = false; document.documentElement.classList.remove('has-contrast-cursor'); };
+      let lastTarget = null;
+      const hide = () => {
+        if (!visible) return;
+        node.style.opacity = '0';
+        visible = false;
+        lastTarget = null;
+        document.documentElement.classList.remove('has-contrast-cursor');
+      };
       const move = event => {
-        if (event.pointerType !== 'mouse' || document.querySelector('dialog[open]')) { hide(); return; }
+        if (event.pointerType !== 'mouse') { hide(); return; }
+        // For movement within the same target only update the cursor transform.
+        if (event.target !== lastTarget) {
+          if (event.target.closest('dialog')) { hide(); return; }
+          lastTarget = event.target;
+          const kind = lastTarget.closest('.draggable') ? 'drag' :
+            lastTarget.closest('[data-cursor]')?.dataset.cursor || 'default';
+          if (node.dataset.kind !== kind) {
+            node.dataset.kind = kind;
+            label.textContent = kind === 'drag' ? 'Drag' : 'You';
+          }
+        }
         if (!visible) {
           gsap.set(node, { x: event.clientX, y: event.clientY });
           visible = true;
@@ -39,10 +63,6 @@ export function ReferenceCursor() {
           document.documentElement.classList.add('has-contrast-cursor');
         }
         moveX(event.clientX); moveY(event.clientY);
-        const target = event.target.closest('[data-cursor]');
-        const drag = event.target.closest('.draggable');
-        node.dataset.kind = drag ? 'drag' : target?.dataset.cursor || 'default';
-        label.textContent = drag ? 'Drag' : 'You';
       };
       const press = () => { node.dataset.pressed = 'true'; };
       const release = () => { node.dataset.pressed = 'false'; };

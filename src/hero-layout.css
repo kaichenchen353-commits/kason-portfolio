@@ -1,0 +1,84 @@
+/* Keep the name, size readout, availability and skills in a single stack.
+   Reserve the space above for the walker and below for the canvas controls. */
+.editor-hero {
+  --frame-height: clamp(220px, min(20vw, 100svh - 545px), 320px);
+  --status-gap: clamp(14px, 100svh - 765px, 24px);
+  --tags-gap: clamp(15px, 100svh - 767px, 25px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(178px, 22svh, 235px) 140px;
+}
+.name-stage { flex: none }
+.name-eyebrow { white-space: nowrap }
+.hero-clock { top: clamp(16px, 3svh, 34px) }
+.frame-walker { --walker-size: clamp(66px, min(7vw, 10svh), 112px) }
+.coffee-sticker { left: 23%; top: 7% }
+@media (min-width: 1800px) and (min-height: 980px) {
+  .editor-hero { --frame-height: 340px; padding-block: 235px 156px }
+  .hero-clock { top: 35px }
+}
+@media (min-width: 1800px) and (height < 980px) {
+  .editor-hero { min-height: 696px; --frame-height: clamp(215px, 100svh - 590px, 320px); padding-block: 172px 154px }
+  .letter { font-size: min(196px,calc(var(--frame-height)*.69)) }
+  .hero-clock { top: 14px }
+  .frame-walker { --walker-size: min(9svh, 86px) }
+}
+@media (width > 900px) and (width < 1300px) {
+  .todo-note { width: 170px; padding: 14px 15px 18px; left: 3% }
+  .todo-note label { font-size: 13px }
+  .resume-sticker { width: 16vw; right: 3% }
+  .resume-sticker a { gap: 7px; padding: 9px }
+  .resume-sticker strong { font-size: 19px }
+  .badge-holder { right: 3%; width: 15vw }
+  .coffee-sticker { width: 54px; height: 54px }
+  .name-stage { width: 56% }
+}
+@media (width > 900px) and (width < 1200px) {
+  .editor-hero { --frame-height: 220px }
+  .todo-note { width: 153px; left: 2.5% }
+  .resume-sticker>p { font-size: 13px }
+}
+@media (width > 900px) and (height < 768px) {
+  .editor-hero { min-height: 636px; padding-block: 162px 126px; --frame-height: 206px }
+  .frame-walker { --walker-size: 66px }
+  .hero-skill-tags { gap: 10px }
+  .skill-tape { font-size: 9px; padding: 6px 10px }
+  .canvas-dock { padding: 10px; bottom: 10px }
+  .dock-actions>button { min-height: 44px }
+  .hero-clock { top: 14px; font-size: 13px }
+  .hero-status>strong { font-size: 14px }
+}
+@media (width > 640px) and (max-width: 900px) {
+  .editor-hero { padding-block: 200px 148px; --status-gap: 48px; --tags-gap: 22px }
+  .frame-walker { left: 30%; width: 40% }
+  .hero-skill-tags { max-width: 100%; width: max-content }
+  .badge-holder { top: 2%; right: 3%; width: 106px }
+  .badge-avatar { height: 58px }
+  .badge-paper { padding: 8px 5px }
+  .badge-paper>strong { font-size: 16px; margin-top: 6px }
+  .badge-paper>b { font-size: 9px; margin: 4px 0 7px }
+  .badge-paper>p { display: none }
+  .barcode { height: 10px }
+  .id-badge { padding: 9px 6px }
+  .badge-meta { font-size: 5px }
+  .todo-note { top: 4%; width: 136px; padding: 13px }
+  .todo-note label { font-size: 11px }
+  .resume-sticker { width: 138px; right: 4%; top: calc(50% + 85px) }
+  .resume-sticker strong { font-size: 17px }
+  .resume-sticker a { padding: 6px 8px; gap: 6px }
+  .resume-sticker>p { font-size: 12px }
+  .cat-sticker { width: 74px; top: calc(50% + 81px) }
+  .year-sticker { top: auto; left: 12%; bottom: 62px }
+}
+@media (max-width: 640px) {
+  .editor-hero { padding-block: 258px 116px; --status-gap: 116px; --tags-gap: 12px }
+  .frame-walker { --walker-size: 64px }
+  .hero-skill-tags { max-width: 100%; text-wrap: nowrap }
+  .year-sticker { top: 15%; left: auto; right: 9% }
+  .resume-sticker { top: calc(50% + 68px); right: 6% }
+  .resume-sticker>p { font-size: 11px; white-space: nowrap }
+  .cat-sticker { top: calc(50% + 64px) }
+  .hero-clock { top: 18px }
+}

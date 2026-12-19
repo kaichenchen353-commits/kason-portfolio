@@ -1,4 +1,4 @@
-.avatar-sprite{display:block;background-image:url('/assets/kason-avatar-sprite.png');background-repeat:no-repeat;background-size:300% 100%;background-position:0 0;aspect-ratio:2/3;width:100%}
+.avatar-sprite{display:block;background-image:url('/assets/kason-avatar-sprite.webp');background-repeat:no-repeat;background-size:300% 100%;background-position:0 0;aspect-ratio:2/3;width:100%}
 .avatar-character{position:absolute;left:53%;top:7%;width:112px;height:180px;z-index:8;padding:0;background:transparent;border:0;isolation:isolate;transition:filter .2s;filter:drop-shadow(0 3px 1px #15152a1a)}
 .hero-avatar-sprite{width:100%;height:100%;aspect-ratio:auto;transition:rotate .2s,scale .2s;transform-origin:50% 100%}
 .avatar-character:hover .hero-avatar-sprite{rotate:-3deg;scale:1.05}
@@ -10,7 +10,7 @@
 .avatar-character:hover .avatar-hint,.avatar-character:focus-visible .avatar-hint{opacity:1}
 .avatar-character.is-greeting .hero-avatar-sprite{animation:avatar-hop .6s cubic-bezier(.2,.7,.2,1)}
 .badge-avatar{overflow:hidden}.badge-avatar>.avatar-sprite{position:absolute;width:76%;left:12%;top:-2px;rotate:0deg;height:auto;font-size:0;color:transparent}
-.nav-avatar{display:block;width:44px;height:48px;background-image:url('/assets/kason-avatar-sprite.png');background-size:300% auto;background-repeat:no-repeat;background-position:0 0}
+.nav-avatar{display:block;width:44px;height:48px;background-image:url('/assets/kason-avatar-sprite.webp');background-size:300% auto;background-repeat:no-repeat;background-position:0 0}
 .nav-mark>.nav-avatar{font-size:0;transform:none}
 #top{scroll-margin-top:32px}
 .cat-sticker svg{transition:rotate .25s,scale .25s}.cat-sticker:hover svg{rotate:6deg;scale:1.06}
@@ -20,7 +20,7 @@
 .you-cursor[data-kind=CLICK]>i{background:#5c50c5;border-radius:3px;rotate:-10deg}.you-cursor[data-kind=DRAG]>i{background:#5abde1;border-radius:3px;rotate:12deg}
 .detail-product-views summary{cursor:pointer;font-size:14px;padding:8px 0;color:#4e4860}.detail-product-views a{display:block;margin-top:20px}
 .project-anchor{display:block;position:relative;height:0;scroll-margin-top:40px;pointer-events:none}
-.sticker-sprite,.polaroid-sticker{display:block;background-image:url('/assets/kason-stickers.png');background-repeat:no-repeat;background-size:300% 100%;aspect-ratio:1;width:100%}.sticker-coffee{background-position:50% 0}.sticker-notebook{background-position:0 0;background-color:#fbebae}.sticker-plane{background-position:100% 0;background-color:#d8eff4}.polaroid-sticker{height:200px}.coffee-sticker{left:29%;top:13%;width:70px;height:70px;rotate:9deg}.coffee-sticker>.sticker-sprite{height:100%;transition:rotate .25s,scale .25s}.coffee-sticker:hover>.sticker-sprite{rotate:-8deg;scale:1.08}
+.sticker-sprite,.polaroid-sticker{display:block;background-image:url('/assets/kason-stickers.webp');background-repeat:no-repeat;background-size:300% 100%;aspect-ratio:1;width:100%}.sticker-coffee{background-position:50% 0}.sticker-notebook{background-position:0 0;background-color:#fbebae}.sticker-plane{background-position:100% 0;background-color:#d8eff4}.polaroid-sticker{height:200px}.coffee-sticker{left:29%;top:13%;width:70px;height:70px;rotate:9deg}.coffee-sticker>.sticker-sprite{height:100%;transition:rotate .25s,scale .25s}.coffee-sticker:hover>.sticker-sprite{rotate:-8deg;scale:1.08}
 @keyframes avatar-hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
 @media(min-width:1800px){.avatar-character{width:145px;height:220px;top:9%}.avatar-speech{font-size:31px}.avatar-speech.is-talking{font-size:14px;max-width:260px;min-width:180px}.avatar-hint{font-size:10px}.polaroid-sticker{height:250px}.coffee-sticker{width:100px;height:100px}}
 @media(max-width:1199px){.avatar-character{width:100px;height:156px;top:10%;left:53%}.avatar-speech{font-size:22px}.avatar-speech.is-talking{font-size:11px;min-width:140px;max-width:210px}.polaroid-sticker{height:160px}.coffee-sticker{width:58px;height:58px}}

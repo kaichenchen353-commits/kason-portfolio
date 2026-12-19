@@ -12,5 +12,6 @@ import App from './App.jsx';
 import './canvas.css';
 import './avatar.css';
 import './motion.css';
+import './hero-layout.css';
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

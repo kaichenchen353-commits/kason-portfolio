@@ -26,20 +26,26 @@ body:has(dialog[open]) .contrast-cursor{display:none}
 .magnetic{translate:var(--magnet-x,0px) var(--magnet-y,0px);transition:translate .3s cubic-bezier(.2,.8,.3,1.2)}
 .canvas-sparks{position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .canvas-sparks>i{position:absolute;width:5px;height:10px;border-radius:1px}
-.frame-walker{position:absolute;left:24%;bottom:calc(100% - 5px);width:clamp(68px,7vw,112px);z-index:8;transform:translateX(-50%)}
-.frame-walker .avatar-character{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2/3;display:block}
-.walker-art{display:block;width:100%;height:100%;aspect-ratio:2/3;position:relative;transform-origin:50% 95%}
+/* The path moves in transform space. Only the character receives pointer events. */
+.frame-walker{position:absolute;left:24%;bottom:calc(100% - var(--walker-size)*.052);width:52%;pointer-events:none;z-index:8}
+.frame-walker .avatar-character{position:relative;inset:auto;width:var(--walker-size);margin-left:calc(var(--walker-size)*-.5);height:auto;aspect-ratio:2/3;display:block;pointer-events:auto;filter:none}
+.walker-art{display:block;width:100%;height:100%;aspect-ratio:2/3;position:relative;transform-origin:54% 96%}
 .walker-art .avatar-sprite{position:absolute;inset:0;width:100%;height:100%;background-position:var(--pose,0%) 0}
-.walker-body{clip-path:inset(0 0 21% 0)}
-.walker-leg-left{clip-path:inset(78% 50% 0 0);transform-origin:40% 79%}
-.walker-leg-right{clip-path:inset(78% 0 0 50%);transform-origin:60% 79%}
-.frame-walker[data-walking=true][data-paused=false] .walker-body{animation:walker-bob .7s ease-in-out infinite}
-.frame-walker[data-walking=true][data-paused=false] .walker-leg-left{animation:walker-step .7s ease-in-out infinite alternate}
-.frame-walker[data-walking=true][data-paused=false] .walker-leg-right{animation:walker-step .7s ease-in-out infinite alternate-reverse}
-.frame-walker[data-paused=true] .walker-body{clip-path:none}
-.frame-walker[data-paused=true] .walker-leg{display:none}
+.walker-leg{display:none}
+/* Standing pose, 591 x 887. Keep the hips in one piece. The natural gap
+   between the shoes is at x=318, not the center of the sprite. */
+.frame-walker[data-walking=true][data-paused=false] .walker-art{animation:walker-bob .82s linear infinite}
+.frame-walker[data-walking=true][data-paused=false] .walker-body{clip-path:inset(0 0 12% 0)}
+.frame-walker[data-walking=true][data-paused=false] .walker-leg{display:block;animation:walker-step .82s ease-in-out infinite}
+.walker-leg-left{clip-path:inset(85.5% 46.2% 0 0);transform-origin:44% 87%;--tilt:4deg}
+.walker-leg-right{clip-path:inset(85.5% 0 0 53.8%);transform-origin:63% 87%;--tilt:-4deg}
+.frame-walker[data-walking=true][data-paused=false] .walker-leg-right{animation-delay:-.41s}
 .frame-walker .avatar-speech{font-size:21px;top:36%;right:calc(100% + 4px)}
 .frame-walker .avatar-speech.is-talking{font-size:12px;min-width:140px}
+@media(min-width:641px){
+  .frame-walker:not([data-side=right]) .avatar-speech{right:auto;left:calc(100% + 4px)}
+  .frame-walker:not([data-side=right]) .avatar-speech>i{right:auto;left:-9px;rotate:135deg}
+}
 .frame-walker .avatar-character.is-greeting .walker-art{animation:avatar-hop .6s cubic-bezier(.2,.7,.2,1)}
 .frame-walker .avatar-hint{top:calc(100% + 9px);font-size:10px}
 .folder-heading p{font-size:12px;letter-spacing:0}
@@ -67,8 +73,15 @@ body:has(dialog[open]) .contrast-cursor{display:none}
 .research-entry p{font-size:14px;line-height:1.9;color:#65616a;margin:10px 0 0}
 .research-entry .research-meta{font-size:12px;color:#837c88;margin-top:0}
 @media(min-width:901px){.experience-intro{align-self:start;position:sticky;top:120px}}
-@keyframes walker-bob{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -2px;rotate:1deg}}
-@keyframes walker-step{from{rotate:-6deg}to{rotate:6deg}}
+@keyframes walker-bob{
+  0%,100%{transform:rotate(-1.15deg)}
+  25%,75%{transform:translateY(-1px)}
+  50%{transform:rotate(1.15deg)}
+}
+@keyframes walker-step{
+  0%,50%,100%{transform:translateY(0)}
+  25%{transform:translateY(-2.4%) rotate(var(--tilt))}
+}
 @media(max-width:640px){
   .experience summary{padding-bottom:36px;column-gap:12px}
   .experience summary>div{padding-right:8px}
@@ -80,7 +93,7 @@ body:has(dialog[open]) .contrast-cursor{display:none}
   .experience-body dl{gap:18px}
   .research-entry h4{font-size:16px}
   .research-entry .research-meta{font-size:11px}
-  .frame-walker{left:72%;width:65px}
+  .frame-walker{left:72%;width:0}
   .frame-walker .avatar-speech.is-talking{font-size:11px;min-width:130px}
   .folder-heading p{font-size:10px}
   .folder-bottom p{font-size:12px}

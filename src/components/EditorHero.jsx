@@ -7,6 +7,29 @@ import Draggable from './Draggable';
 import FrameWalker from './FrameWalker';
 import { CanvasSparks, Magnetic } from './PlayfulMotion';
 
+const beijingTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit'
+});
+
+function CanvasClock() {
+  const ref = useRef(null);
+  const [time, setTime] = useState(() => beijingTime.format(new Date()));
+  useEffect(() => {
+    let timer;
+    const tick = () => setTime(beijingTime.format(new Date()));
+    const observer = new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (entry.isIntersecting) {
+        tick();
+        timer = setInterval(tick, 1000);
+      }
+    });
+    observer.observe(ref.current);
+    return () => { clearInterval(timer); observer.disconnect(); };
+  }, []);
+  return <div ref={ref} className="hero-clock" aria-label="北京时间">{time}<span>Beijing time</span></div>;
+}
+
 const FONT_NAMES = ['Bagel Fat One', 'Archivo Black', 'Instrument Serif', 'Rubik Mono One', 'Silkscreen', 'Anton'];
 const PALETTE = ['#ffffff', '#f04434', '#8b4ae9', '#58bf91', '#ff9353', '#f5d854', '#ed829b', '#4564d8'];
 const LETTER_COLORS = ['#d4ec72', '#ed633d', '#15132e', '#3534b5', '#be3079'];
@@ -37,15 +60,9 @@ export default function EditorHero() {
   const [noteMode, setNoteMode] = useState(false);
   const [noteDraft, setNoteDraft] = useState(null);
   const [help, setHelp] = useState(false);
-  const [clock, setClock] = useState('');
   const [dimensions, setDimensions] = useState('');
   const [stickerPositions, setStickerPositions] = useState({});
   const edit = update => dispatch({ type: 'edit', update });
-  useEffect(() => {
-    const update = () => setClock(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit' }).format(new Date()));
-    update(); const interval = setInterval(update,1000);
-    return () => clearInterval(interval);
-  }, []);
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setDimensions(`${Math.round(entry.contentRect.width)} × ${Math.round(entry.contentRect.height)}`));
     if (frame.current) observer.observe(frame.current);
@@ -82,7 +99,7 @@ export default function EditorHero() {
   function stickerProps(id) { return { x: stickerPositions[id]?.x || 0, y: stickerPositions[id]?.y || 0, onDrop: (x,y) => setStickerPositions(p=>({...p,[id]:{x,y}})), 'data-sticker':true }; }
   return <section id="top" ref={root} className={`editor-hero ${noteMode ? 'note-mode' : ''}`} style={{ '--canvas-color': editor.bg }} onClick={noteClick} aria-labelledby="hero-title">
     <h1 id="hero-title" className="sr-only">高凯宸，拥有设计师背景的 AI 产品经理</h1>
-    <div className="hero-clock" aria-label="北京时间">{clock}<span>Beijing time</span></div>
+    <CanvasClock />
     {editor.stickers && <>
       <Draggable {...stickerProps('todo')} className="todo-note hero-sticker"><span className="paper-tape" /><h2>to-do</h2><label><input type="checkbox" defaultChecked /><span>ask questions</span></label><label><input type="checkbox" defaultChecked /><span>make things</span></label><label><input type="checkbox" /><span>work with you</span></label><svg className="paper-fold" viewBox="0 0 32 32" aria-hidden="true"><path d="M0 32 32 0v32Z" fill="#d9b94b"/></svg></Draggable>
       <Draggable {...stickerProps('badge')} className="badge-holder hero-sticker"><IdBadge /></Draggable>
@@ -91,9 +108,13 @@ export default function EditorHero() {
       <Draggable {...stickerProps('year')} className="year-sticker hero-sticker">2026</Draggable>
       <Draggable {...stickerProps('resume')} className="resume-sticker hero-sticker"><a href={asset('/gaokaichen-resume.pdf')} target="_blank" rel="noreferrer"><span className="pdf-icon">PDF</span><strong>resume</strong><span className="download-square"><Download size={22}/></span></a><p>one page, a little me</p></Draggable>
     </>}
-    <div className="name-stage"><p className="name-eyebrow">my name is</p><div ref={frame} className="word-frame" aria-label="点击字母更换字体，拖动字母重新排版">{editor.stickers && <FrameWalker {...stickerProps('avatar')} />}<div className="selection-corners" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div><div className="letter-row">{editor.letters.map((letter,index)=><Draggable as="button" key={index} type="button" x={letter.x} y={letter.y} className="letter" style={{ '--letter-color': LETTER_COLORS[index], '--letter-rotation': `${letter.rotation}deg` }} aria-label={`字母 ${letter.char}，当前字体 ${FONT_NAMES[letter.font]}，点击换字体`} onClick={()=>changeLetter(index)} onDrop={(x,y)=>edit(p=>({...p,letters:p.letters.map((l,i)=>i===index?{...l,x,y}:l)}))} onKeyDown={event=>{ if(event.key.startsWith('Arrow')) { event.preventDefault(); const dx=event.key==='ArrowLeft'?-10:event.key==='ArrowRight'?10:0,dy=event.key==='ArrowUp'?-10:event.key==='ArrowDown'?10:0; edit(p=>({...p,letters:p.letters.map((l,i)=>i===index?{...l,x:l.x+dx,y:l.y+dy}:l)})); } }}><span className={`letter-face font-${letter.font}`} style={{fontFamily:`'${FONT_NAMES[letter.font]}'`}}>{letter.char}</span></Draggable>)}</div><span className="dimension-tag" aria-hidden="true">{dimensions}</span></div></div>
-    <a className="hero-status" href="#contact"><span className="status-dot"/>OPEN FOR <strong>INTERNSHIPS</strong></a>
-    <div className="hero-skill-tags"><a href="#strengths" className="skill-tape tape-red">USER RESEARCH</a><a href="#strengths" className="skill-tape tape-ink">PRODUCT THINKING</a><a href="#strengths" className="skill-tape tape-blue">INTERACTION DESIGN</a><a href="#strengths" className="skill-tape tape-green">PROTOTYPING</a></div>
+    <div className="name-stage">
+      <p className="name-eyebrow">my name is</p>
+      <div ref={frame} className="word-frame" aria-label="点击字母更换字体，拖动字母重新排版">{editor.stickers && <FrameWalker />}<div className="selection-corners" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div><div className="letter-row">{editor.letters.map((letter,index)=><Draggable as="button" key={index} type="button" x={letter.x} y={letter.y} className="letter" style={{ '--letter-color': LETTER_COLORS[index], '--letter-rotation': `${letter.rotation}deg` }} aria-label={`字母 ${letter.char}，当前字体 ${FONT_NAMES[letter.font]}，点击换字体`} onClick={()=>changeLetter(index)} onDrop={(x,y)=>edit(p=>({...p,letters:p.letters.map((l,i)=>i===index?{...l,x,y}:l)}))} onKeyDown={event=>{ if(event.key.startsWith('Arrow')) { event.preventDefault(); const dx=event.key==='ArrowLeft'?-10:event.key==='ArrowRight'?10:0,dy=event.key==='ArrowUp'?-10:event.key==='ArrowDown'?10:0; edit(p=>({...p,letters:p.letters.map((l,i)=>i===index?{...l,x:l.x+dx,y:l.y+dy}:l)})); } }}><span className={`letter-face font-${letter.font}`} style={{fontFamily:`'${FONT_NAMES[letter.font]}'`}}>{letter.char}</span></Draggable>)}</div></div>
+      <span className="dimension-tag" aria-hidden="true">{dimensions}</span>
+      <a className="hero-status" href="#contact"><span className="status-dot"/>OPEN FOR <strong>INTERNSHIPS</strong></a>
+      <div className="hero-skill-tags"><a href="#strengths" className="skill-tape tape-red">USER RESEARCH</a><a href="#strengths" className="skill-tape tape-ink">PRODUCT THINKING</a><a href="#strengths" className="skill-tape tape-blue">INTERACTION DESIGN</a><a href="#strengths" className="skill-tape tape-green">PROTOTYPING</a></div>
+    </div>
     <a className="hero-down" href="#about" aria-label="向下了解高凯宸"><ArrowDown size={18}/></a>
     {editor.notes.map(note=><Draggable key={note.id} x={note.dx} y={note.dy} onDrop={(dx,dy)=>edit(p=>({...p,notes:p.notes.map(n=>n.id===note.id?{...n,dx,dy}:n)}))} className="canvas-note" style={{left:`${note.x}%`,top:`${note.y}%`}} data-sticker><button aria-label="删除便签" onClick={()=>edit(p=>({...p,notes:p.notes.filter(n=>n.id!==note.id)}))}><X size={14}/></button><p>{note.text}</p></Draggable>)}
     {noteDraft && <form className="note-composer" style={{left:`${noteDraft.x}%`,top:`${noteDraft.y}%`}} onSubmit={addNote}><label htmlFor="canvas-note-input">Leave a note</label><textarea name="note" id="canvas-note-input" autoFocus maxLength={100} required placeholder="A little thought…"/><div><button type="button" onClick={()=>setNoteDraft(null)}>Cancel</button><button type="submit">Add note</button></div></form>}

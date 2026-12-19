@@ -27,7 +27,7 @@ export default function Draggable({ as: Tag = 'div', x = 0, y = 0, onDrop, onCli
       const g = gesture.current;
       if (!g) return;
       if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-      if (g.moved) onDrop?.(g.nextX, g.nextY);
+      if (g.moved) onDrop?.(g.nextX, g.nextY, event.currentTarget);
     }}
     onLostPointerCapture={() => onDragStateChange?.(false)}
     onPointerCancel={event => { onDragStateChange?.(false); gesture.current = null; event.currentTarget.style.setProperty('--drag-x', `${x}px`); event.currentTarget.style.setProperty('--drag-y', `${y}px`); }}
