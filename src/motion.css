@@ -47,9 +47,39 @@ body:has(dialog[open]) .contrast-cursor{display:none}
 .folder-bottom p{line-height:1.8}
 .product-callout>strong{letter-spacing:0}
 .experience-intro h2{letter-spacing:-.04em}
+.polaroid>.about-portrait{display:block;width:100%;object-fit:cover;object-position:50% 32%;background:#f6f4f6}
+.experience summary>div{min-width:0;flex:1}
+.experience summary>div>span{line-height:1.65}
+.experience time{white-space:nowrap;flex-shrink:0}
+.experience-body{padding:0 4px 36px 44px;max-width:760px;color:#53515b;font-size:15px;line-height:1.95}
+.experience-department{font-size:12px;color:#77717f;margin:0 0 14px;line-height:1.7}
+.experience-overview{margin:0 0 24px;color:#242039}
+.experience-body dl{margin:0;display:grid;gap:22px}
+.experience-body dl>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px}
+.experience-body dt{color:#242039;font-weight:600;font-size:14px;padding-top:1px}
+.experience-body dd{margin:0;text-wrap:pretty}
+.experience-research{padding-top:44px}
+.experience-research>.handwritten{margin-bottom:8px}
+.experience-research>h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px}
+.research-entry{padding:24px 0;border-bottom:1px solid #2222}
+.research-entry:last-child{border-bottom:0;padding-bottom:0}
+.research-entry h4{font-size:17px;font-weight:500;line-height:1.65;margin:0 0 6px;color:#242039}
+.research-entry p{font-size:14px;line-height:1.9;color:#65616a;margin:10px 0 0}
+.research-entry .research-meta{font-size:12px;color:#837c88;margin-top:0}
+@media(min-width:901px){.experience-intro{align-self:start;position:sticky;top:120px}}
 @keyframes walker-bob{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -2px;rotate:1deg}}
 @keyframes walker-step{from{rotate:-6deg}to{rotate:6deg}}
 @media(max-width:640px){
+  .experience summary{padding-bottom:36px;column-gap:12px}
+  .experience summary>div{padding-right:8px}
+  .experience summary>div>span{font-size:12px}
+  .experience time{left:34px;bottom:13px;font-size:10px}
+  .experience-expand{flex-shrink:0}
+  .experience-body{padding:0 0 28px 34px;font-size:14px}
+  .experience-body dl>div{grid-template-columns:1fr;gap:3px}
+  .experience-body dl{gap:18px}
+  .research-entry h4{font-size:16px}
+  .research-entry .research-meta{font-size:11px}
   .frame-walker{left:72%;width:65px}
   .frame-walker .avatar-speech.is-talking{font-size:11px;min-width:130px}
   .folder-heading p{font-size:10px}

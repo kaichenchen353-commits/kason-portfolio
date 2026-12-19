@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import EditorHero from './components/EditorHero';
 import ProjectSections from './components/ProjectSections';
 import ProjectDialog from './components/ProjectDialog';
-import { profile, experiences, abilities } from './data';
+import { profile, experiences, researchExperiences, abilities } from './data';
 import { ReferenceCursor, Magnetic } from './components/PlayfulMotion';
 
 gsap.registerPlugin(useGSAP,ScrollTrigger);
@@ -37,11 +37,22 @@ function About() {
       gsap.fromTo(photos[1],{x:-180,rotation:0},{x:0,rotation:9,ease:'none',scrollTrigger:{trigger:root.current,start:'top 85%',end:'center center',scrub:.5}});
     });return()=>media.revert();
   },{scope:root});
-  return <section id="about" className="about-section" ref={root} aria-labelledby="about-title"><div className="wrap"><div className="section-label"><h2 id="about-title">about me!</h2><span className="handwritten">what’s up ↙</span></div><div className="about-layout"><figure className="polaroid polaroid-person"><div className="polaroid-sticker sticker-notebook" role="img" aria-label="Original sketchbook sticker" /><figcaption>always sketching</figcaption></figure><div className="about-statement" data-cursor="expand"><p>Hey, I’m Kason.<br/>I make ideas<br/><span className="inline-flower">✳</span> feel real<span className="inline-bow">⌁</span>.</p></div><figure className="polaroid polaroid-workspace"><div className="polaroid-sticker sticker-plane" role="img" aria-label="Original paper airplane sticker" /><figcaption>a little curiosity</figcaption></figure></div><div className="about-ribbons"><div><span className="ribbon-yellow">Product Thinking</span><span className="ribbon-icon ribbon-yellow">❖</span><span className="ribbon-green">Prototyping</span><span className="ribbon-icon ribbon-green">✳</span></div><div><span className="ribbon-red">User Research</span><span className="ribbon-icon ribbon-red">◉</span><span className="ribbon-blue">Interaction Design</span></div></div><p className="about-summary">Soochow University · Industrial Design<br/>Southeast University · Incoming 2027</p></div></section>;
+  return <section id="about" className="about-section" ref={root} aria-labelledby="about-title"><div className="wrap"><div className="section-label"><h2 id="about-title">about me!</h2><span className="handwritten">what’s up ↙</span></div><div className="about-layout"><figure className="polaroid polaroid-person"><img className="about-portrait" src={asset('/assets/kason-portrait.jpg')} alt="KASON 的证件照" width="862" height="1149" loading="lazy"/><figcaption>hey, it’s me!</figcaption></figure><div className="about-statement" data-cursor="expand"><p>Hey, I’m Kason.<br/>I make ideas<br/><span className="inline-flower">✳</span> feel real<span className="inline-bow">⌁</span>.</p></div><figure className="polaroid polaroid-workspace"><div className="polaroid-sticker sticker-plane" role="img" aria-label="Original paper airplane sticker" /><figcaption>a little curiosity</figcaption></figure></div><div className="about-ribbons"><div><span className="ribbon-yellow">Product Thinking</span><span className="ribbon-icon ribbon-yellow">❖</span><span className="ribbon-green">Prototyping</span><span className="ribbon-icon ribbon-green">✳</span></div><div><span className="ribbon-red">User Research</span><span className="ribbon-icon ribbon-red">◉</span><span className="ribbon-blue">Interaction Design</span></div></div><p className="about-summary">Soochow University · Industrial Design<br/>Southeast University · Incoming 2027</p></div></section>;
 }
 
 function Experience() {
-  return <section id="experience" className="experience-section" aria-labelledby="experience-title"><div className="wrap"><div className="experience-intro"><p className="handwritten">learning by doing.</p><h2 id="experience-title">实践经历</h2><div className="education-stamp"><strong>3.74<small>/4.00</small></strong><span>GPA</span><strong>20</strong><span>设计奖项</span></div></div><div className="experience-list">{experiences.map((exp,i)=><details className="experience" key={exp.company}><summary><span className="experience-index">0{i+1}</span><div><strong>{exp.company}</strong><span>{exp.role}</span></div><time>{exp.time}</time><span className="experience-expand">+</span></summary><p>{exp.text}</p></details>)}<div className="experience-research"><span className="handwritten">research & experiments</span><p>MIT Media Lab 海外导师课程 · VR 冥想体验</p><p>驾驶情绪干预研究 · 脑电、气味与声音</p></div></div></div></section>;
+  return <section id="experience" className="experience-section" aria-labelledby="experience-title">
+    <div className="wrap">
+      <div className="experience-intro"><p className="handwritten">learning by doing.</p><h2 id="experience-title">实践经历</h2><p>从交互设计到 AI 产品运营，<br/>在真实业务中理解用户与产品。</p><div className="education-stamp"><strong>3.74<small>/4.00</small></strong><span>GPA</span><strong>20</strong><span>设计奖项</span></div></div>
+      <div className="experience-list">
+        {experiences.map((exp,i)=><details className="experience" key={exp.company}>
+          <summary><span className="experience-index">0{i+1}</span><div><strong>{exp.company}</strong><span>{exp.role}</span></div><time>{exp.time}</time><span className="experience-expand" aria-hidden="true">+</span></summary>
+          <div className="experience-body"><p className="experience-department">{exp.department}</p><p className="experience-overview">{exp.text}</p><dl>{exp.details.map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl></div>
+        </details>)}
+        <div className="experience-research"><span className="handwritten">research & learning</span><h3>实验室与研习</h3>{researchExperiences.map(item=><article className="research-entry" key={item.title}><h4>{item.title}</h4><p className="research-meta">{item.meta}</p><p>{item.text}</p></article>)}</div>
+      </div>
+    </div>
+  </section>;
 }
 
 function Strengths() {
