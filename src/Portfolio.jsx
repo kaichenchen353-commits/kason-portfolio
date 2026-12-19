@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import EditorHero from './components/EditorHero';
 import ProjectSections from './components/ProjectSections';
 import ProjectDialog from './components/ProjectDialog';
+import Awards from './components/Awards';
 import { profile, experiences, researchExperiences, abilities } from './data';
 import { ReferenceCursor, Magnetic } from './components/PlayfulMotion';
 
@@ -43,7 +44,12 @@ function About() {
 function Experience() {
   return <section id="experience" className="experience-section" aria-labelledby="experience-title">
     <div className="wrap">
-      <div className="experience-intro"><p className="handwritten">learning by doing.</p><h2 id="experience-title">实践经历</h2><p>从交互设计到 AI 产品运营，<br/>在真实业务中理解用户与产品。</p><div className="education-stamp"><strong>3.74<small>/4.00</small></strong><span>GPA</span><strong>20</strong><span>设计奖项</span></div></div>
+      <div className="experience-intro">
+        <p className="handwritten">learning by doing.</p>
+        <h2 id="experience-title">实践经历</h2>
+        <p>从交互设计到 AI 产品运营，<br/>在真实业务中理解用户与产品。</p>
+        <Awards />
+      </div>
       <div className="experience-list">
         {experiences.map((exp,i)=><details className="experience" key={exp.company}>
           <summary><span className="experience-index">0{i+1}</span><div><strong>{exp.company}</strong><span>{exp.role}</span></div><time>{exp.time}</time><span className="experience-expand" aria-hidden="true">+</span></summary>
@@ -72,7 +78,15 @@ export default function Portfolio() {
   const [status,setStatus]=useState('');
   const timer=useRef();
   useEffect(()=>()=>clearTimeout(timer.current),[]);
-  useEffect(()=>{document.fonts.ready.then(()=>ScrollTrigger.refresh());},[]);
+  useEffect(() => {
+    const hash = window.location.hash;
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+      if (hash && hash === window.location.hash && !window.scrollY) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+      }
+    });
+  }, []);
   useEffect(()=>{
     const navigate=event=>{
       const anchor=event.target.closest?.('a[href^="#"]');

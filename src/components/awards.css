@@ -1,0 +1,186 @@
+.honors {
+  width: min(100%, 342px);
+  margin-top: 34px;
+  color: #201c36;
+  border-top: 1px solid #2222;
+}
+.honors-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 22px 0 16px;
+}
+.honors-stats div { display: flex; flex-direction: column-reverse; gap: 6px }
+.honors-stats dt { color: #67636e; font-size: 12px }
+.honors-stats dd { margin: 0; font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -.045em }
+.honors-stats small { font-size: 12px; font-weight: 400; margin-left: 5px; letter-spacing: normal }
+.scholarship { display: flex; align-items: center; gap: 7px; font-size: 13px }
+
+/* A folder with two loose sheets. The actual images only mount in the viewer. */
+.award-folder {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: 28px;
+  padding: 0;
+  background: none;
+  text-align: left;
+  border-radius: 12px;
+}
+.award-tab {
+  display: block;
+  width: 112px;
+  padding: 1px 0 14px;
+  border-radius: 10px 10px 0 0;
+  background: #efbd40;
+  font-size: 23px;
+  text-align: center;
+}
+.award-folder::before, .award-folder::after {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 23px 12px 14px;
+  background: #fff;
+  border: 1px solid #ded9cb;
+  border-radius: 8px;
+  rotate: -3deg;
+  box-shadow: 0 3px 6px #24203912;
+  transition: transform .35s cubic-bezier(.2,.8,.3,1);
+}
+.award-folder::before { rotate: 2deg; background: #e7e2fa; inset: 22px 19px 17px }
+.award-front {
+  display: grid;
+  gap: 5px;
+  position: relative;
+  padding: 17px 21px 18px;
+  margin-top: -11px;
+  background: #ffdf75;
+  border-radius: 0 12px 12px 12px;
+  box-shadow: inset 0 -1px #c5923370, 0 5px 11px #4b392213;
+}
+.award-link, .award-highlight { display: flex; align-items: center; gap: 9px }
+.award-link { font-weight: 600; font-size: 17px; margin-bottom: 9px }
+.award-link svg:first-child { rotate: -13deg }
+.award-link svg:last-child { margin-left: auto; transition: transform .25s }
+.award-highlight { font-size: 12px; justify-content: space-between }
+.award-highlight span:first-child { font-weight: 600 }
+.award-folder:is(:hover,:focus-visible)::before { transform: translate(3px,-9px) rotate(3deg) }
+.award-folder:is(:hover,:focus-visible)::after { transform: translate(-1px,-5px) rotate(-2deg) }
+.award-folder:is(:hover,:focus-visible) .award-link svg:last-child { transform: translate(2px,-2px) }
+@media (min-width: 901px) and (max-height: 730px) {
+  .experience-section .experience-intro { top: 75px }
+}
+@media (min-width: 901px) and (max-height: 620px) {
+  .experience-section .experience-intro { position: static }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .experience-intro { display: grid; grid-template-columns: 1fr 1.2fr; column-gap: 24px; align-content: start; grid-template-rows: auto auto 1fr }
+  .honors { grid-area: 1 / 2 / 4 / 3; justify-self: end; margin-top: 0 }
+}
+@media (max-width: 640px) {
+  .honors { width: 100%; margin-top: 24px }
+  .honors-stats { margin-block: 18px 14px }
+  .honors-stats dd { font-size: 26px }
+  .award-front { padding: 16px }
+}
+
+.research-entry h4 { text-wrap: balance }
+html:has(.awards-dialog[open]) { overflow: hidden }
+.awards-dialog {
+  width: min(1100px, 94vw);
+  height: min(910px, 92dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  color: #201c36;
+  background: white;
+  border: 1px solid #201c3626;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.awards-dialog::backdrop { background: #231f35a8; backdrop-filter: blur(8px) }
+.awards-shell { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) }
+.awards-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 20px 12px 24px;
+  border-bottom: 1px solid #e5e3eb;
+}
+.awards-heading h3 { font-weight: 600; font-size: 18px }
+.awards-heading .handwritten { font-size: 23px; color: #766b89; rotate: -5deg }
+.awards-heading button { margin-left: auto }
+.awards-contents { display: grid; grid-template-columns: clamp(290px,31vw,360px) minmax(0,1fr) }
+.award-picker { display: none }
+.award-index, .award-paper { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin }
+.award-index { border-right: 1px solid #e5e3eb; padding: 8px; scroll-padding-block: 8px }
+.award-index button {
+  background: none;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 14px;
+  border-radius: 8px;
+}
+.award-index button:focus-visible, .award-paper button:focus-visible { outline-offset: -3px }
+.award-index button:hover { background: #f4f2f7 }
+.award-index button[aria-current] { background: #ffedac }
+.award-index button > span:first-child { flex: 0 0 18px; font: 22px/1 'Instrument Serif',serif; color: #655e70 }
+.award-index strong { display: block; font-weight: 500; font-size: 15px; line-height: 1.55; text-wrap: balance }
+.award-index small { display: block; font-size: 12px; color: #625b6d; margin-top: 4px }
+.award-stage {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto auto;
+  min-height: 0;
+  background: #f5f5f1;
+}
+.award-preview {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  background-image: radial-gradient(#dad9d8 .9px,transparent 1px);
+  background-size: 18px 18px;
+}
+.award-retry { place-self: center; background: white; padding: 10px 16px; border-radius: 8px }
+.award-paper { padding: 23px }
+.award-paper [role=status] { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 14px }
+.award-paper button { display: block; width: 100%; height: 100%; padding: 0; background: none; cursor: zoom-in }
+.award-paper button:disabled { opacity: 0 }
+.award-paper img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 7px #231f3516) }
+.award-paper svg { position: absolute; right: 21px; bottom: 18px; box-sizing: content-box; padding: 11px; border: 1px solid #dfdde4; border-radius: 50%; background: #fff }
+.award-paper .is-zoomed { cursor: zoom-out; height: auto; min-width: min(580px,170%) }
+.award-paper .is-zoomed img { height: auto }
+.award-caption { text-align: center; padding: 14px 20px 0; border-top: 1px solid #e5e3eb; background: white; text-wrap: balance }
+.award-caption strong { display: block; font-size: 17px; font-weight: 500 }
+.award-caption span { display: block; font-size: 13px; color: #625b6d; margin-top: 4px }
+.award-controls { display: flex; justify-content: center; align-items: center; gap: 22px; padding: 10px 0 14px; background: white }
+.award-controls > span { font-size: 14px; font-variant-numeric: tabular-nums }
+.award-controls > span span { color: #6f6978 }
+.awards-dialog .icon-button:hover { background: #ffedac }
+@media (max-width: 750px) {
+  .awards-dialog { width: calc(100vw - 16px); height: calc(100dvh - 18px); border-radius: 12px }
+  .awards-heading { padding: 7px 12px 7px 16px }
+  .awards-heading h3 { font-size: 16px }
+  .awards-contents { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) }
+  .award-index { display: none }
+  .award-picker { display: block; width: calc(100% - 24px); margin: 9px 12px; border-radius: 6px; border: 0; background: #ffedac; color: inherit; font: inherit; font-size: 13px; text-overflow: ellipsis; padding: 10px 6px }
+  .award-paper { padding: 12px }
+  .award-paper svg { right: 8px; bottom: 8px; padding: 8px }
+  .award-caption { padding: 10px 12px 0 }
+  .award-caption strong { font-size: 15px }
+  .award-caption span { font-size: 12px }
+  .award-controls { padding: 8px 0 }
+}
+@media (max-height: 500px) {
+  .awards-heading { padding-block: 2px }
+  .award-picker { margin-block: 3px; padding-block: 6px }
+  .award-paper { padding: 6px }
+  .award-stage { grid-template: minmax(0,1fr) auto / minmax(0,1fr) auto }
+  .award-preview { grid-column: 1 / -1 }
+  .award-caption { text-align: left; padding: 6px 12px }
+  .award-caption strong { font-size: 13px }
+  .award-caption span { font-size: 11px; margin-top: 0 }
+  .award-controls { padding: 6px 10px; gap: 8px }
+}
