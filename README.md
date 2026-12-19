@@ -27,7 +27,8 @@ pnpm preview
 - 按用户最新请求，在个人介绍区展示新证件照，首页继续使用卡通形象。
 - 经历区包含智慧芽、腾讯、上海联环生物与几何蛙四段实习。研习部分包括苏作技艺数智化技术江苏省文化和旅游重点实验室的儿童 AR 科普项目、MIT Media Lab 海外教授课和智能驾驶情感干预研究。
 - 成绩旁展示奖学金与分级获奖情况。点击黄色文件夹后按需加载 16 张精选竞赛证书，可切换、放大并用 Esc 关闭。原图作为公开静态文件发布，知道地址即可访问。
-- 4 个项目保留透明 PNG 源文件。浏览器加载带透明通道的 WebP，前三个支持正面与背面／掌心切换。
+- 5 个项目都保留透明 PNG 主图，网页使用带透明通道的 WebP。前三个项目可切换正面与背面或掌心。
+- [项目 05 · Axolotl](https://kaichenchen353-commits.github.io/kason-portfolio/#axolotl) 可切换斜视主图、正面和侧面。打开详情后可浏览 7 页作品板，点击任一页可查看 2880 × 1440 原图。网页封面编号已同步为 05。
 - 项目详情保留原作品集页面和用户提供的多视角原图。
 - 最大内容版心为 1700px；提供手机与平板的适配样式。
 
@@ -53,6 +54,7 @@ pnpm preview
 - `public/assets/bitebuddy-product-v2.png`、`bitebuddy-alternate.png`
 - `public/assets/heritage-product-v2.png`、`heritage-alternate.png`
 - `public/assets/huanian-product.png`
+- `public/assets/axolotl-hero.png` 为 AXO-Player R2 的独立斜视图。正面和侧面取自作品集中的透明渲染图。
 - `public/assets/kason-avatar-sprite.png`：站立、招手、思考三种 Q 版姿态。
 - `public/assets/kason-stickers.png`：草图本、咖啡杯、纸飞机。
 
@@ -63,6 +65,7 @@ pnpm preview
 ## 验证
 
 - 生产构建通过。
+- 已检查五张项目卡的排列、Axolotl 的三个视角及五个项目的详情切换。
 - 已逐张核对 16 张获奖证书，关闭预览后移除原图。
 - 已检查字体切换、换色与撤销、Remix、方向键移动、便签、人物回应、产品背面切换、详情打开和 Esc 关闭。
 - 浏览器截图目视检查了首页、介绍区、项目卡片，控制台无 error 或 warn。

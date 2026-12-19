@@ -8,6 +8,16 @@ export const profile = {
   city: '苏州',
 };
 
+function portfolioPage(number) {
+  const src = asset('/assets/portfolio-' + String(number).padStart(2, '0') + '.webp');
+  return { src, width: 2400, height: 848 };
+}
+
+function axolotlPage(number, title, caption) {
+  const src = asset('/assets/axolotl-' + String(number).padStart(2, '0') + '.webp');
+  return { src, width: 2880, height: 1440, title, caption };
+}
+
 export const projects = [
   {
     id: 'air-flick',
@@ -18,7 +28,11 @@ export const projects = [
     tagsEn: ["USER RESEARCH", "SMART HARDWARE"],
     notesEn: [{"title": "Sense posture", "text": "Pressure sensing, built into the seat."}, {"title": "Adaptive support", "text": "Air cushions respond to the body."}, {"title": "Stay connected", "text": "Hardware and app, one experience."}],  name: 'Air Flick', title: '让健康坐姿，成为自然习惯',
     category: '智能硬件 / 健康管理', year: '2025', color: '#5db5db',
-    productImage: asset('/assets/air-flick-product-v2.webp'), alternateImage: asset('/assets/air-flick-alternate.webp'), watermark: 'AIR FLICK',
+    views: [
+      { label: '正面', src: asset('/assets/air-flick-product-v2.webp') },
+      { label: '背面', src: asset('/assets/air-flick-alternate.webp') },
+    ],
+    watermark: 'AIR FLICK',
     callouts: [{ title: '感知坐姿', text: '通过压力变化识别不同坐姿，把问题定位到具体的接触区域。' }, { title: '主动适应', text: '通过分区气囊调节支撑，让坐垫响应用户的身体变化。' }, { title: '体验闭环', text: '把硬件感知与 App 反馈连接起来，让健康管理回到日常习惯。' }],
     image: asset('/assets/air-flick-cover.webp'),
     alt: 'Air Flick 智能自适应坐垫的办公场景渲染图',
@@ -26,7 +40,8 @@ export const projects = [
     role: '独立设计 · 用户研究 · 软硬件原型',
     tags: ['用户研究', '智能交互', 'Arduino'],
     insight: '从压力感知到坐姿干预，打通实体产品与数字界面的体验闭环。',
-    pages: [1, 2, 3, 4, 5, 6],
+    originalViews: asset('/assets/air-flick-multiview.png'),
+    pages: [1, 2, 3, 4, 5, 6].map(portfolioPage),
   },
   {
     id: 'bitebuddy',
@@ -37,7 +52,11 @@ export const projects = [
     tagsEn: ["MULTIMODAL", "BEHAVIOR DESIGN"],
     notesEn: [{"title": "Sense the moment", "text": "Image, motion, and physiological signals."}, {"title": "Gentle feedback", "text": "Small interventions, right in the moment."}, {"title": "Feel the response", "text": "Touch, sound, and a simple interface."}],  name: 'BiteBuddy', title: '看见每一口背后的情绪',
     category: 'AI 陪伴 / 多模态交互', year: '2026', color: '#e58aa1',
-    productImage: asset('/assets/bitebuddy-product-v2.webp'), alternateImage: asset('/assets/bitebuddy-alternate.webp'), watermark: 'BITEBUDDY',
+    views: [
+      { label: '正面', src: asset('/assets/bitebuddy-product-v2.webp') },
+      { label: '背面', src: asset('/assets/bitebuddy-alternate.webp') },
+    ],
+    watermark: 'BITEBUDDY',
     callouts: [{ title: '多模态感知', text: '结合图像、IMU 与 PPG 信号，理解饮食行为发生时的情境。' }, { title: '原位干预', text: '在行为发生的当下给予反馈，探索 AI 陪伴与行为觉察的连接。' }, { title: '触觉与声音', text: '用实体按键、语音和界面反馈，让抽象的数据变得可感知。' }],
     image: asset('/assets/bitebuddy-cover.webp'),
     alt: 'BiteBuddy 智能手环在饮食场景中的佩戴效果',
@@ -45,7 +64,8 @@ export const projects = [
     role: '独立设计 · 探索性研究 · 服务系统设计',
     tags: ['AI 陪伴', '多模态反馈', '行为干预'],
     insight: '让数据回到具体的生活情境，帮助用户建立对饮食行为的觉察。',
-    pages: [7, 8, 9, 10],
+    originalViews: asset('/assets/bitebuddy-multiview.png'),
+    pages: [7, 8, 9, 10].map(portfolioPage),
   },
   {
     id: 'heritage',
@@ -56,7 +76,11 @@ export const projects = [
     tagsEn: ["WEARABLE", "INTERACTION"],
     notesEn: [{"title": "Hands-on stories", "text": "Physical gestures become part of the story."}, {"title": "Meaningful touch", "text": "Designed around the visitor’s journey."}, {"title": "Build to learn", "text": "Sensors and soft materials, prototyped."}],  name: '身赴征途', title: '在行走中，重新连接历史',
     category: '智能交互 / 文旅体验', year: '2025', color: '#e4bd51',
-    productImage: asset('/assets/heritage-product-v2.webp'), alternateImage: asset('/assets/heritage-alternate.webp'), watermark: '身赴征途',
+    views: [
+      { label: '正面', src: asset('/assets/heritage-product-v2.webp') },
+      { label: '掌心', src: asset('/assets/heritage-alternate.webp') },
+    ],
+    watermark: '身赴征途',
     callouts: [{ title: '以身体参与', text: '让可穿戴手套成为实体动作与沉浸式叙事之间的入口。' }, { title: '交互触点', text: '结合用户旅程，把历史情境转化为用户能够主动参与的任务。' }, { title: '原型验证', text: '通过分区结构与传感器原型，验证触觉、动作和反馈的关系。' }],
     image: asset('/assets/heritage-cover.webp'),
     alt: '身赴征途智能交互手套与沉浸式文旅体验设计',
@@ -64,7 +88,8 @@ export const projects = [
     role: '用户研究 · 交互设计 · 可穿戴原型',
     tags: ['用户旅程', '可穿戴设备', '沉浸体验'],
     insight: '把抽象的历史叙事，变成用户能够亲手参与的体验。',
-    pages: [11, 12, 13, 14],
+    originalViews: asset('/assets/heritage-multiview.png'),
+    pages: [11, 12, 13, 14].map(portfolioPage),
   },
   {
     id: 'huanian',
@@ -75,7 +100,8 @@ export const projects = [
     tagsEn: ["EMOTIONAL DESIGN", "PROTOTYPING"],
     notesEn: [{"title": "Write it down", "text": "Give unspoken feelings a small ritual."}, {"title": "A quiet change", "text": "Writing, dissolving, and nurturing."}, {"title": "Keep growing", "text": "A living connection to memory."}],  name: '化念 Huà Niàn', title: '让未说出口的思念，继续生长',
     category: '情感交互 / 生命叙事', year: '2025', color: '#66b38c',
-    productImage: asset('/assets/huanian-product.webp'), watermark: 'HUÀ NIÀN',
+    views: [{ label: '主视角', src: asset('/assets/huanian-product.webp') }],
+    watermark: 'HUÀ NIÀN',
     callouts: [{ title: '从书写开始', text: '为难以言说的情绪设计一个具体、能够亲手完成的表达过程。' }, { title: '把思念转化', text: '用书写、溶解与培育的过程，建立情绪和植物生长的连接。' }, { title: '继续生长', text: '将情感叙事、自然介质与装置原型放在同一个交互系统里。' }],
     image: asset('/assets/huanian-cover.webp'),
     alt: '化念装置原型：植物、书写介质与数字控制系统',
@@ -83,7 +109,37 @@ export const projects = [
     role: '独立设计 · 前期调研 · 实物模型 · 人体工程',
     tags: ['情感设计', 'Arduino', '原型验证'],
     insight: '为难以言说的情绪，设计一个能够亲手完成的表达过程。',
-    pages: [16, 17, 18, 19, 20],
+    pages: [16, 17, 18, 19, 20].map(portfolioPage),
+  },
+  {
+    id: 'axolotl',
+    name: 'Axolotl',
+    title: '写提示词，孵一只桌宠',
+    category: 'AI 交互 / 智能硬件',
+    version: 'R2',
+    color: '#b6acee',
+    views: [
+      { label: '主图', src: asset('/assets/axolotl-hero.webp'), width: 1254, height: 1254 },
+      { label: '正面', src: asset('/assets/axolotl-product.webp'), width: 683, height: 759 },
+      { label: '侧面', src: asset('/assets/axolotl-side.webp'), width: 304, height: 759 },
+    ],
+    watermark: 'AXOLOTL',
+    tags: ['交互设计', '软硬件原型', 'ESP32-S3'],
+    intro: '桌宠 Pip 读完提示词初稿，每次只追问一个细节。你在浏览器里对比两个版本，确认一次修改，桌上的蛋就离孵化更近一步。',
+    callouts: [
+      { title: '一次只问一件事', text: '写海报时，Pip 先问「谁会读这张海报？」' },
+      { title: '短指令也能说清楚', text: '8 条短指令里，有 4 条明确说了怎么改，比如「只要图，不要字」。' },
+      { title: '改不改，由你决定', text: '先对照两版草稿。选择继续编辑，原稿和进度都会保留。' },
+    ],
+    pages: [
+      axolotlPage(1, 'Prompt Pal 浏览器面板与 AXO-Player R2 桌宠'),
+      axolotlPage(2, '为什么让桌宠来提问', '我对比了提示词工具 AIPRM 和习惯养成应用 Finch，想看看能否用养成反馈，鼓励写作者自己判断提示词还缺什么。'),
+      axolotlPage(3, '把「再具体一点」换成一个问题', '访谈中，学生很难判断要补充多少信息。Pip 每次只指出一个影响结果的缺口，例如读者是谁，再让用户检查修改是否解决了问题。'),
+      axolotlPage(4, '从浏览器到桌面', '我用 ESP32-S3 搭建原型，测试按键、麦克风和 USB 通信。同一条修改记录发送两次，设备两次都应答，孵化进度只增加一次。'),
+      axolotlPage(5, '把决定留给写作者', 'Prompt Pal 将重复的受众提问合并，保留两版草稿供对照。12 次界面测试中，6 次确认都推进了孵化，6 次继续编辑都保留了原进度。'),
+      axolotlPage(6, '精简之后，原意还在吗？', '我从 17 条提示词里发现，短指令也能说清楚怎么改。可如果标题变短后，「欢迎新手」消失了呢？Pip 会询问这句话是否已放进副标题，让作者选择恢复、保留或重写。'),
+      axolotlPage(7, '从装配到接口间隙', '我在 Blender 中检查外壳与电路板的装配关系，比较不同打印方向的耗材。USB-C 插头的间隙已做仿真，还需要用实物线缆试装。'),
+    ],
   },
 ];
 
